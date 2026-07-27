@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Successful - স্বাদের আঙিনা</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .result-box {
+    max-width: 480px;
+    margin: 80px auto;
+    text-align: center;
+    padding: 40px 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .result-box.success { border-top: 6px solid #22c55e; }
+  .icon { font-size: 56px; }
+  .result-box h1 { margin: 12px 0; font-size: 22px; }
+  .result-box p { color: #555; margin: 6px 0; }
+  .result-box a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 24px;
+    background: #22c55e;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="result-box success">
+  <div class="icon">✅</div>
+  <h1>Payment Successful!</h1>
+  <p>আপনার অর্ডার নিশ্চিত হয়েছে।</p>
+  <p id="tranInfo"></p>
+  <a href="index.html">Back to Home</a>
+</div>
+
+<script>
+  // Clean up whatever we stashed before redirecting to the gateway
+  const urlParams = new URLSearchParams(window.location.search);
+  const tranId = urlParams.get("tran_id");
+  if (tranId) {
+    document.getElementById("tranInfo").innerText = "Transaction ID: " + tranId;
+  }
+  localStorage.removeItem("sa_pending_tran_id");
+  localStorage.removeItem("sa_cart"); // in case the cart was ever persisted here
+</script>
+
+</body>
+</html>

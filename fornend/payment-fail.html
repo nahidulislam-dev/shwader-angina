@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Failed - স্বাদের আঙিনা</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .result-box {
+    max-width: 480px;
+    margin: 80px auto;
+    text-align: center;
+    padding: 40px 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .result-box.fail { border-top: 6px solid #ef4444; }
+  .icon { font-size: 56px; }
+  .result-box h1 { margin: 12px 0; font-size: 22px; }
+  .result-box p { color: #555; margin: 6px 0; }
+  .result-box a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 24px;
+    background: #ef4444;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="result-box fail">
+  <div class="icon">❌</div>
+  <h1 id="title">Payment Failed</h1>
+  <p>দুঃখিত, আপনার পেমেন্টটি সম্পন্ন হয়নি। আবার চেষ্টা করুন অথবা Cash on Delivery ব্যবহার করুন।</p>
+  <p id="tranInfo"></p>
+  <a href="index.html">Back to Home</a>
+</div>
+
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const tranId = urlParams.get("tran_id");
+  const cancelled = urlParams.get("cancelled");
+
+  if (cancelled === "1") {
+    document.getElementById("title").innerText = "Payment Cancelled";
+  }
+  if (tranId) {
+    document.getElementById("tranInfo").innerText = "Transaction ID: " + tranId;
+  }
+  localStorage.removeItem("sa_pending_tran_id");
+</script>
+
+</body>
+</html>
